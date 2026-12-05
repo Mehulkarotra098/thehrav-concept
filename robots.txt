@@ -1,0 +1,3 @@
+# Thehrav is a design concept, not a real event: crawlers may read it, but it should not be indexed (see the noindex tag).
+User-agent: *
+Allow: /

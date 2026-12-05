@@ -1,0 +1,14 @@
+Thehrav (replaces Antrah at https://antrah-wellness.vercel.app)
+
+This folder is already linked to the Vercel project "antrah-wellness"
+on the Roar Arena account (.vercel/project.json), so the address stays the same.
+
+Deploy, from inside this folder (needs Node.js):
+
+  npx vercel@latest deploy --prod --yes --token YOUR_VERCEL_TOKEN
+
+Then open https://antrah-wellness.vercel.app and press Ctrl+Shift+R.
+Afterwards, delete the token in Vercel (Account Settings > Tokens).
+
+Editing: change page.html, then run  python3 build.py  to rebuild index.html.
+Photos load from Pexels (credited on the page, list in build.py).
