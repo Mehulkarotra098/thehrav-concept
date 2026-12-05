@@ -4,8 +4,8 @@
    3. The idea: one sentence that fills in as you read it.
    4. Three days: a weekend you scroll through, with one tide line under it and the sky changing by the hour.
    5. The house, the pack list, the night footer, and the colour of the page through the day. */
-import { initMotion, motionMode } from './motion.js';
-import { createSea } from './sea.js';
+import { initMotion, motionMode } from './motion.js?v=f8e73096';
+import { createSea } from './sea.js?v=f8e73096';
 
 const { gsap, ScrollTrigger, SplitText, Lenis } = window;
 const root = document.documentElement;

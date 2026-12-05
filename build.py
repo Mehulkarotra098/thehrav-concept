@@ -42,7 +42,18 @@ def credits():
         rows.append(f'<li><a href="https://www.pexels.com/photo/{pid}/">{html.escape(title)}</a>{html.escape(where)}, by {html.escape(by)}</li>')
     return '\n'.join(rows)
 
+import hashlib
+def ver(*names):
+    h = hashlib.sha1()
+    for n in names: h.update((ROOT / n).read_bytes())
+    return h.hexdigest()[:8]
+# cache-busting: every asset URL carries a hash of the files, so an update never mixes old and new files
+js = (ROOT / 'script.js').read_text()
+v_mods = ver('sea.js', 'motion.js')
+js2 = re.sub(r"from '\./(sea|motion)\.js(\?v=\w+)?'", lambda m: f"from './{m.group(1)}.js?v={v_mods}'", js)
+if js2 != js: (ROOT / 'script.js').write_text(js2)
 src = (ROOT / 'page.html').read_text()
+src = src.replace('href="styles.css"', f'href="styles.css?v={ver("styles.css")}"').replace('src="script.js"', f'src="script.js?v={ver("script.js")}"')
 def expand(m):
     kv = dict(re.findall(r'(\w+)="([^"]*)"', m.group(1)))
     return img(kv['id'], kv.get('alt', ''), kv.get('sizes', '100vw'), kv.get('class', ''), kv.get('eager') == '1', kv.get('pos', ''))
