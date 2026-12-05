@@ -237,6 +237,7 @@ function days() {
     let d = ''; for (let i = 0; i <= 900; i++) { const t = START + ((END - START) * i) / 900; d += (i ? 'L' : 'M') + xOf(t).toFixed(1) + ' ' + y(t).toFixed(1); }
     svg.appendChild(mk('path', { d: `${d}L${xOf(END)} ${base}L${xOf(START)} ${base}Z`, class: 't-water' }));
     svg.appendChild(mk('path', { d, class: 't-line' }));
+    { const tx = mk('text', { x: xOf(END) + 48, y: H * 0.2, class: 't-night' }); tx.textContent = 'Then home, a little quieter.'; svg.appendChild(tx); }
     NIGHTS.forEach(([a, b]) => { const tx = mk('text', { x: (xOf(a) + xOf(b)) / 2, y: H * 0.2, 'text-anchor': 'middle', class: 't-night' }); tx.textContent = 'Night'; svg.appendChild(tx); });
     for (let k = -2; k <= 6; k++) for (const off of [0, PERIOD / 2]) {
       const t = HIGH0 + k * PERIOD + off; if (t < START + 0.3 || t > END - 0.3 || inNight(t)) continue;
