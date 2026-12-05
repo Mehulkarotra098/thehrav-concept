@@ -24,6 +24,10 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
+<div class="intro" aria-hidden="true">
+  <p class="intro__mark"><span class="intro__en">Thehrav</span><span class="intro__hi" lang="hi">ठहराव</span></p>
+  <span class="intro__bar"><i></i></span>
+</div>
 
 <header class="top" data-m="header">
   <div class="wrap top__in">
@@ -40,21 +44,20 @@
 
 <main id="main">
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="hero__copy">
-      <h1 id="hero-title" class="hero__title" data-m="lines">A slow weekend by the Konkan&nbsp;sea.</h1>
-      <p class="hero__lead">Thehrav is a weekend with nothing to finish. You walk at low tide, eat what the village cooks, sleep without an alarm and go home a little quieter.</p>
-      <div class="hero__actions">
-        <a class="btn btn--solid" href="#days">See the three days</a>
-        <button class="btn btn--ghost" type="button" id="breathe" aria-pressed="false" aria-describedby="breath-status">Breathe with the tide</button>
-      </div>
-      <p class="breath-status" id="breath-status" aria-live="polite">Six slow breaths: in as the line on the water rises, out as it falls.</p>
+    <canvas class="hero__sea" aria-hidden="true"></canvas>
+    <div class="hero__poster" aria-hidden="true"><img src="https://images.pexels.com/photos/14701162/pexels-photo-14701162.jpeg?auto=compress&cs=tinysrgb&w=1200" srcset="https://images.pexels.com/photos/14701162/pexels-photo-14701162.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/14701162/pexels-photo-14701162.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/14701162/pexels-photo-14701162.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w, https://images.pexels.com/photos/14701162/pexels-photo-14701162.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/14701162/pexels-photo-14701162.jpeg?auto=compress&cs=tinysrgb&w=2400 2400w" sizes="100vw" alt="" decoding="async" fetchpriority="high" style="object-position:50% 62%"></div>
+    <div class="wrap hero__sky">
+      <h1 id="hero-title" class="hero__title">A slow weekend by the Konkan&nbsp;sea.</h1>
     </div>
-    <div class="hero__media">
-      <img src="https://images.pexels.com/photos/14701162/pexels-photo-14701162.jpeg?auto=compress&cs=tinysrgb&w=1200" srcset="https://images.pexels.com/photos/14701162/pexels-photo-14701162.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/14701162/pexels-photo-14701162.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/14701162/pexels-photo-14701162.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w, https://images.pexels.com/photos/14701162/pexels-photo-14701162.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/14701162/pexels-photo-14701162.jpeg?auto=compress&cs=tinysrgb&w=2400 2400w" sizes="(min-width: 900px) 60vw, 100vw" alt="A calm sea at dawn under a pale sky" decoding="async" fetchpriority="high" class="hero__img" style="object-position:50% 60%">
-      <svg class="hero__tide" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-        <path class="tl tl--1" d="M0 60 C 240 38 480 38 720 60 S 1200 82 1440 60"/>
-        <path class="tl tl--2" d="M0 84 C 260 68 520 68 780 84 S 1220 100 1440 86"/>
-      </svg>
+    <div class="wrap hero__water">
+      <div class="hero__say">
+        <p class="hero__lead">Thehrav is a weekend with nothing to finish. You walk at low tide, eat what the village cooks, sleep without an alarm and go home a little quieter.</p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="#days">See the three days</a>
+          <button class="btn btn--sea" type="button" id="breathe" aria-pressed="false" aria-describedby="breath-status"><span class="breath-dot" aria-hidden="true"></span><span class="breath-label">Breathe with the sea</span></button>
+        </div>
+        <p class="breath-status" id="breath-status" aria-live="polite">Six slow breaths: in as the swell rises, out as it falls.</p>
+      </div>
       <ul class="hero__facts">
         <li><b>Two nights</b><span>Friday afternoon to Sunday lunch</span></li>
         <li><b>A beach village</b><span>On the Konkan coast</span></li>

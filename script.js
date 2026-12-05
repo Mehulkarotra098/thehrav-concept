@@ -1,6 +1,7 @@
 /* Thehrav: a design concept by U Scale. Motion from the Web Studio kit (motion.js), plus the
    three site-specific pieces: day tabs, the tide charts (G2) and the breath guide (G1). */
 import { initMotion, motionMode } from './motion.js';
+import { createSea } from './sea.js';
 
 const { gsap, ScrollTrigger, SplitText, Lenis } = window;
 const motion = initMotion({ gsap, ScrollTrigger, SplitText, Lenis });
@@ -92,21 +93,78 @@ const daysSection = document.getElementById('days');
 new IntersectionObserver((entries, obs) => { if (entries.some((e) => e.isIntersecting)) { drawAll(); obs.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' }).observe(daysSection);
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { document.querySelectorAll('.day').forEach((d) => { d._drawn = true; }); drawAll(); }, 150); });
 
-/* ---------- breathe with the tide (G1): six slow breaths, in over 4 s, out over 6 s ---------- */
+/* ---------- G1: the live sea, the entrance (M16) and the breath guide ---------- */
+const hero = document.querySelector('.hero');
 const btn = document.getElementById('breathe'), status = document.getElementById('breath-status');
-const hero = document.querySelector('.hero'), tide = document.querySelector('.hero__tide');
+let sea = null, seaReady;
+const seaFirst = new Promise((res) => { seaReady = res; });
+try {
+  sea = createSea(document.querySelector('.hero__sea'), {
+    calm,
+    onFirstFrame() { hero.classList.add('has-sea'); seaReady(); },
+    onBreath(b) { btn.style.setProperty('--b', b.toFixed(3)); },
+  });
+} catch (e) { console.warn('sea fallback to photo', e); }
+if (!sea) seaReady();
+
+const heroText = () => {
+  if (!gsap) return;
+  const title = document.querySelector('.hero__title');
+  const tl = gsap.timeline();
+  if (!calm && SplitText) {
+    const split = SplitText.create(title, { type: 'lines', mask: 'lines', linesClass: 'ln' });
+    tl.from(split.lines, { yPercent: 110, duration: 1.2, stagger: 0.09, ease: 'expo.out', onComplete: () => split.revert() });
+  } else tl.from(title, { autoAlpha: 0, duration: 0.8 });
+  tl.from('.hero__say > *, .hero__facts li', { autoAlpha: 0, y: calm ? 0 : 26, duration: 1, stagger: 0.07, ease: 'expo.out' }, calm ? 0.1 : 0.45);
+};
+
+const root = document.documentElement;
+let seen = false; try { seen = sessionStorage.getItem('th-intro') === '1'; } catch {}
+if (seen || calm || !gsap) {
+  root.classList.add('no-intro');
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(heroText);
+} else {
+  const intro = document.querySelector('.intro'), bar = intro.querySelector('.intro__bar');
+  const markIn = intro.querySelector('.intro__mark'), markHead = document.querySelector('.top .mark');
+  let p = 0.08; const setP = (v) => { p = Math.max(p, v); bar.style.setProperty('--p', p); };
+  setP(0.12);
+  gsap.from(markIn.children, { yPercent: 110, duration: 1, stagger: 0.12, ease: 'expo.out' });
+  const fontsDone = (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setP(0.55));
+  const minTime = new Promise((r) => setTimeout(r, 1300));
+  let done = false;
+  const finish = () => {
+    if (done) return; done = true; setP(1);
+    try { sessionStorage.setItem('th-intro', '1'); } catch {}
+    // the mark flies into the header (FLIP), while the page drains away like a falling tide
+    const a = markIn.getBoundingClientRect(), b = markHead.getBoundingClientRect();
+    const clone = markIn.cloneNode(true); clone.className = 'intro__mark intro__fly';
+    Object.assign(clone.style, { position: 'fixed', left: a.left + 'px', top: a.top + 'px', margin: 0, zIndex: 90, transformOrigin: '0 0' });
+    document.body.appendChild(clone); markIn.style.visibility = 'hidden'; markHead.style.visibility = 'hidden';
+    const s = b.height / a.height;
+    const tl = gsap.timeline({ onComplete: () => { clone.remove(); markHead.style.visibility = ''; root.classList.add('is-intro-done'); } });
+    tl.to(bar, { autoAlpha: 0, duration: 0.25 }, 0)
+      .to(intro, { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.05, ease: 'power3.inOut' }, 0.1)
+      .to(clone, { x: b.left - a.left, y: b.top - a.top, scale: s, duration: 1.05, ease: 'power3.inOut' }, 0.1)
+      .add(heroText, 0.55);
+  };
+  Promise.all([fontsDone, seaFirst.then(() => setP(0.9)), minTime]).then(finish);
+  setTimeout(finish, 2600); // never hold anyone longer than this
+  intro.addEventListener('click', finish); addEventListener('keydown', finish, { once: true });
+}
+
+// breathe with the sea: six slow breaths, in over 4 s as the swell rises, out over 6 s as it falls
 const idle = status.textContent, BREATHS = 6, IN = 4000, OUT = 6000;
 let timers = [];
 const clear = () => { timers.forEach(clearTimeout); timers = []; };
+const label = btn.querySelector('.breath-label');
 function stop(done) {
-  clear(); hero.classList.remove('is-guiding'); btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'Breathe with the tide';
+  clear(); sea?.guide(false); hero.classList.remove('is-guiding'); btn.setAttribute('aria-pressed', 'false'); label.textContent = 'Breathe with the sea';
   status.textContent = done ? 'That was six breaths. Stay as long as you like.' : idle;
 }
 function start() {
-  clear(); hero.classList.add('is-guiding'); btn.setAttribute('aria-pressed', 'true'); btn.textContent = 'Stop';
-  tide.style.animation = 'none'; void tide.offsetWidth; tide.style.animation = ''; // restart the line in step with the count
+  clear(); sea?.guide(true); hero.classList.add('is-guiding'); btn.setAttribute('aria-pressed', 'true'); label.textContent = 'Stop';
   for (let i = 0; i < BREATHS; i++) {
-    timers.push(setTimeout(() => { status.textContent = 'Breathe in'; }, i * (IN + OUT)));
+    timers.push(setTimeout(() => { status.textContent = `Breathe in (${i + 1} of ${BREATHS})`; }, i * (IN + OUT)));
     timers.push(setTimeout(() => { status.textContent = 'Breathe out'; }, i * (IN + OUT) + IN));
   }
   timers.push(setTimeout(() => stop(true), BREATHS * (IN + OUT)));
