@@ -74,7 +74,7 @@ html.no-loader .loader, html.is-loaded .loader { display: none; }
 .top.is-solid { background: var(--bg); box-shadow: 0 1px 0 color-mix(in srgb, var(--fg) 12%, transparent); }
 .top.is-hidden { transform: translateY(-101%); }
 .top__in { height: 100%; display: flex; align-items: center; gap: 36px; }
-.mark { display: inline-flex; align-items: baseline; gap: 10px; text-decoration: none; }
+.mark { display: inline-flex; align-items: baseline; gap: 10px; text-decoration: none; padding-block: 10px; margin-block: -10px; }
 .mark__en { font: 700 1.5rem/1 var(--f-d); letter-spacing: -.01em; }
 .mark__hi { font: 600 1.05rem/1 var(--f-d); color: var(--kokum-2); }
 .nav { display: flex; gap: 30px; margin-left: auto; }
@@ -82,7 +82,7 @@ html.no-loader .loader, html.is-loaded .loader { display: none; }
 .nav a { position: relative; padding: 8px 0; }
 .nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease); }
 .nav a:hover::after { transform: scaleX(1); transform-origin: left; }
-.pill-link { padding: 12px 18px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); transition: background-color .3s, color .3s; }
+.pill-link { display: inline-flex; align-items: center; min-height: 44px; padding: 12px 18px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); transition: background-color .3s, color .3s; }
 .pill-link:hover { background: var(--fg); color: var(--bg); }
 @media (max-width: 860px) { .nav { display: none; } .pill-link { margin-left: auto; } }
 
@@ -251,8 +251,8 @@ html.has-track .days__lists { position: absolute; width: 1px; height: 1px; overf
 .night__note p { opacity: .78; max-width: 52ch; }
 .night__title { font: 500 clamp(1.8rem, 1.3rem + 1.6vw, 2.8rem)/1.05 var(--f-d); letter-spacing: -.015em; }
 .credits h3 { font: 500 1rem/1 var(--f-t); font-stretch: 90%; opacity: .6; margin-bottom: 12px; }
-.credits li { font-size: .88rem; opacity: .72; padding: 5px 0; }
-.credits a { text-underline-offset: 3px; }
+.credits li { font-size: .88rem; opacity: .72; }
+.credits a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
 .night__sign { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: clamp(40px, 7vh, 80px); padding-top: 24px; border-top: 1px solid rgba(232, 236, 230, .14); font-size: .9rem; opacity: .7; }
 .night__sign > a { margin-left: auto; }
 @media (max-width: 899px) { .night__foot { grid-template-columns: 1fr; } .night__sign > a { margin-left: 0; } }

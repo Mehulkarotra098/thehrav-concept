@@ -2,3 +2,4 @@ build.py
 page.html
 DEPLOY.txt
 *.zip
+dev/
